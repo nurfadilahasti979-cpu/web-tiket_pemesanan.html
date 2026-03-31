@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>astipplg3 - Reservasi Labuan Bajo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef6f9;
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #0077b6;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .inline {
+            width: auto;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            background: #0077b6;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #023e8a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Form Reservasi Wisata Labuan Bajo - astipplg3</h2>
+
+    <form action="simpan.php" method="POST" enctype="multipart/form-data">
+
+        <input type="hidden" name="id_partner" value="ASTI123">
+
+        <label>PIN (6 digit)</label>
+        <input type="password" name="pin" pattern="[0-9]{6}" required>
+
+        <label>Provinsi</label>
+        <select name="provinsi" required>
+            <option value="">-- Pilih --</option>
+            <option>Nusa Tenggara Timur</option>
+        </select>
+
+        <label>Kota</label>
+        <select name="kota" required>
+            <option value="">-- Pilih --</option>
+            <option>Labuan Bajo</option>
+        </select>
+
+        <label>Meeting Point</label>
+        <select name="meeting_point" required>
+            <option value="">-- Pilih --</option>
+            <option>Bandara Komodo</option>
+            <option>Pelabuhan Labuan Bajo</option>
+            <option>Hotel Area</option>
+        </select>
+
+        <label>Cari Paket Wisata</label>
+        <input type="search" name="paket">
+
+        <label>Tanggal Keberangkatan</label>
+        <input type="date" name="tanggal" required>
+
+        <label>Jam Kumpul</label>
+        <input type="time" name="jam" required>
+
+        <label>Jumlah Peserta (1-20)</label>
+        <input type="number" name="peserta" min="1" max="20" required>
+
+        <label>Link Media Sosial</label>
+        <input type="url" name="sosial">
+
+        <label>Warna Kaos Grup</label>
+        <input type="color" name="warna">
+
+        <label>Metode Pembayaran</label>
+        <input type="radio" name="bayar" value="full" class="inline"> Full Payment
+        <input type="radio" name="bayar" value="dp" class="inline"> DP 50%
+
+        <label>Fasilitas Ekstra</label>
+        <input type="checkbox" name="fasilitas[]" value="asuransi" class="inline"> Asuransi
+        <input type="checkbox" name="fasilitas[]" value="kamera" class="inline"> Sewa Kamera
+        <input type="checkbox" name="fasilitas[]" value="dinner" class="inline"> Dinner Romantis
+
+        <label>Upload KTP/Paspor</label>
+        <input type="file" name="file" required>
+
+        <button type="submit">Pesan Sekarang</button>
+
+    </form>
+</div>
+
+</body>
+</html>
